@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marchelle — Refugio Creativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Light.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-LightItalic.ttf') format('truetype');
+      font-weight: 300; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Italic.ttf') format('truetype');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    :root {
+      --blush:    #fad1ce;
+      --burgundy: #471123;
+      --cream:    #fff5e9;
+      --rose:     #a0951c;
+      --wine:     #5d120a;
+      --sand:     #f5e4e0;
+      --dusty:    #e8c5c0;
+      --muted:    #5d3545;
+      --olive:    #a0951c;
+      --sage:     #b0b381;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--burgundy);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 200;
+      padding: 1.6rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.5s, padding 0.4s, box-shadow 0.4s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(253,248,244,0.92);
+      backdrop-filter: blur(16px);
+      padding: 1rem 3.5rem;
+      box-shadow: 0 1px 0 rgba(43,10,23,0.07);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      text-decoration: none;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .lang-pill {
+      display: flex;
+      border: 1px solid rgba(43,10,23,0.25);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      padding: 0.3rem 0.85rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--burgundy);
+      opacity: 0.45;
+      transition: all 0.25s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .lang-btn.active {
+      background: var(--burgundy);
+      color: var(--blush);
+      opacity: 1;
+      border-radius: 100px;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 75% at 50% 55%, #f2cbc8 0%, #fce8e5 40%, #fff5e9 80%);
+    }
+
+    .petal {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    .logo-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    .logo-circle {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow:
+        0 24px 80px rgba(43,10,23,0.15),
+        inset 0 -4px 20px rgba(43,10,23,0.06);
+      animation: floatLogo 7s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%,100% { transform: translateY(0px); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .logo-img {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 48%;
+      box-shadow:
+        0 24px 80px rgba(43,10,23,0.15),
+        inset 0 -4px 20px rgba(43,10,23,0.06);
+      animation: floatLogo 7s ease-in-out infinite;
+    }
+
+    .hero-tagline {
+      max-width: 480px;
+    }
+
+    .hero-tagline p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--burgundy);
+      line-height: 1.55;
+      opacity: 0.8;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle,
+        rgba(245,194,118,0.13) 0%,
+        rgba(232,146,106,0.07) 45%,
+        transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      animation: candleGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes candleGlow {
+      0%,100% { transform:translate(-50%,-50%) scale(1);    opacity:0.75; }
+      30%     { transform:translate(-50.4%,-50%) scale(1.06); opacity:1;    }
+      65%     { transform:translate(-49.6%,-50%) scale(0.97); opacity:0.82; }
+    }
+
+    .hero-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%,
+        rgba(250,209,206,0.38) 0%,
+        rgba(250,209,206,0.08) 55%,
+        transparent 100%);
+      border: 1px solid rgba(250,209,206,0.32);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes bubbleFloat {
+      0%   { opacity:0;    transform:translateY(0)     translateX(0)     scale(0.55); }
+      12%  { opacity:0.55; transform:translateY(-6vh)  translateX(9px)   scale(1);    }
+      45%  { opacity:0.42; transform:translateY(-28vh) translateX(-13px) scale(1.04); }
+      78%  { opacity:0.22; transform:translateY(-50vh) translateX(7px)   scale(1.08); }
+      100% { opacity:0;    transform:translateY(-62vh) translateX(-5px)  scale(0.9);  }
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      animation: scrollPulse 2.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      opacity: 0.4;
+    }
+
+    .scroll-bar {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(43,10,23,0.4), transparent);
+    }
+
+    @keyframes scrollPulse {
+      0%,100% { opacity: 1; transform: translateY(0); }
+      50%      { opacity: 0.6; transform: translateY(8px); }
+    }
+
+    /* ─── SHARED ───────────────────────────────────────────── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; }
+
+    .s-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.2rem;
+    }
+
+    .s-title {
+      font-family: 'Cormorant', serif;
+      font-size: 3.6rem;
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--burgundy);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+
+    .fade-up.delay-1 { transition-delay: 0.12s; }
+    .fade-up.delay-2 { transition-delay: 0.24s; }
+    .fade-up.delay-3 { transition-delay: 0.36s; }
+
+    /* ─── ABOUT ────────────────────────────────────────────── */
+    .about {
+      padding: 9rem 3.5rem;
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .about .s-label { color: var(--dusty); }
+    .about .s-title { color: var(--blush); font-size: 3.2rem; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    .about-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--blush);
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+    }
+
+    .about-body {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: rgba(253,248,244,0.7);
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .pillar {
+      border-left: 2px solid var(--rose);
+      padding-left: 1.6rem;
+    }
+
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--blush);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar p {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(253,248,244,0.55);
+    }
+
+    /* ─── PRODUCTS ─────────────────────────────────────────── */
+    .products { padding: 9rem 3.5rem; background: var(--cream); }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .products-note {
+      max-width: 300px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+      text-align: right;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+    }
+
+    .p-card {
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .p-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 60px rgba(43,10,23,0.12);
+    }
+
+    .p-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(43,10,23,0.06), transparent);
+    }
+
+    .p-info {
+      padding: 1.4rem 1.4rem 1.6rem;
+      border-top: 1px solid var(--sand);
+    }
+
+    .p-name {
+      font-family: 'Cormorant', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 0.25rem;
+    }
+
+    .p-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .p-price {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--rose);
+      letter-spacing: 0.04em;
+    }
+
+    .products-cta {
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 2.6rem;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      border-radius: 1px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-outline:hover { background: var(--burgundy); color: var(--blush); }
+
+    /* ─── FOUNDER ──────────────────────────────────────────── */
+    .founder { padding: 9rem 3.5rem; background: var(--sand); }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 7rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    .f-photo-wrap {
+      position: relative;
+    }
+
+    .f-photo-wrap::after {
+      content: '';
+      position: absolute;
+      top: 1.8rem; left: 1.8rem;
+      right: -1.8rem; bottom: -1.8rem;
+      border: 1.5px solid var(--rose);
+      border-radius: 2px;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .f-photo {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, var(--blush) 0%, #E8B0A6 100%);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .f-initials {
+      font-family: 'Cormorant', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      opacity: 0.18;
+      letter-spacing: 0.05em;
+    }
+
+    .f-photo-label {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(43,10,23,0.75);
+      color: var(--blush);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      backdrop-filter: blur(6px);
+      border-radius: 1px;
+    }
+
+    #founder-photo {
+      border-radius: 2px;
+    }
+    #founder-photo::part(frame) {
+      background: linear-gradient(160deg, #fad1ce 0%, #edb8b3 50%, #e0a09a 100%);
+    }
+    #founder-photo::part(empty) {
+      color: #2B0A17;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+    }
+
+    .f-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--burgundy);
+      margin-bottom: 2rem;
+    }
+
+    .f-body {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: var(--burgundy);
+      opacity: 0.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .f-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .f-cred {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .f-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--rose);
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .f-cred-text {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--burgundy);
+      opacity: 0.7;
+    }
+
+    .f-cred-text strong {
+      color: var(--burgundy);
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    /* ─── BEYOND ───────────────────────────────────────────── */
+    .beyond {
+      position: relative;
+      background: var(--burgundy);
+      overflow: hidden;
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .beyond-inner {
+      position: relative;
+      z-index: 2;
+      padding: 7rem 3.5rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .beyond .s-label { color: var(--dusty); }
+    .beyond .s-title { color: var(--blush); font-size: 3rem; }
+
+    .beyond-intro {
+      font-size: 0.92rem;
+      color: rgba(253,248,244,0.5);
+      max-width: 440px;
+      line-height: 1.75;
+      margin-top: 1.2rem;
+    }
+
+    .counters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      margin-top: 5rem;
+    }
+
+    .counter-item { text-align: center; }
+
+    .c-num {
+      font-family: 'Cormorant', serif;
+      font-size: 4.5rem;
+      font-weight: 600;
+      color: var(--blush);
+      line-height: 1;
+    }
+
+    .c-suf {
+      font-family: 'Cormorant', serif;
+      font-size: 3rem;
+      color: var(--dusty);
+    }
+
+    .c-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253,248,244,0.4);
+      margin-top: 0.6rem;
+    }
+
+    .mountains-svg {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      width: 100%;
+      height: 52%;
+      pointer-events: none;
+    }
+
+    @keyframes drift1 {
+      0%,100% { transform: translateX(0px); }
+      50%      { transform: translateX(-14px); }
+    }
+    @keyframes drift2 {
+      0%,100% { transform: translateX(0px); }
+      50%      { transform: translateX(12px); }
+    }
+    @keyframes drift3 {
+      0%,100% { transform: translateX(0px); }
+      50%      { transform: translateX(-8px); }
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0.15; }
+      50%      { opacity: 0.8; }
+    }
+    @keyframes flicker {
+      0%,100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+      25%      { transform: scaleX(0.88) scaleY(1.06) rotate(-2deg); }
+      75%      { transform: scaleX(1.08) scaleY(0.95) rotate(1deg); }
+    }
+
+    .ml1 { animation: drift1 22s ease-in-out infinite; }
+    .ml2 { animation: drift2 28s ease-in-out infinite; }
+    .ml3 { animation: drift3 18s ease-in-out infinite; }
+
+    /* ─── CONTACT ──────────────────────────────────────────── */
+    .contact { padding: 9rem 3.5rem; background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .c-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      padding: 3rem;
+      border: 1px solid var(--sand);
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--burgundy);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .c-card:hover {
+      border-color: var(--rose);
+      transform: translateY(-5px);
+    }
+
+    .c-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .c-card h3 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .c-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .c-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--rose);
+      letter-spacing: 0.04em;
+      margin-top: auto;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--burgundy);
+      padding: 3.5rem;
+      text-align: center;
+    }
+
+    .ft-logo {
+      font-family: 'Cormorant', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.2em;
+      color: var(--blush);
+      margin-bottom: 0.4rem;
+    }
+
+    .ft-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--dusty);
+      opacity: 0.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .ft-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .ft-links a {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blush);
+      opacity: 0.4;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .ft-links a:hover { opacity: 0.85; }
+
+    .ft-copy {
+      font-size: 0.72rem;
+      color: var(--dusty);
+      opacity: 0.35;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #navbar { padding: 1.2rem 1.8rem; }
+      #navbar.scrolled { padding: 0.9rem 1.8rem; }
+      .nav-links { display: none; }
+      .about, .products, .founder, .contact { padding: 6rem 1.8rem; }
+      .beyond-inner { padding: 5rem 1.8rem 4rem; }
+      .about-grid, .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .counters { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .s-title { font-size: 2.6rem; }
+      .logo-img { width: 260px; height: 260px; }
+      .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .products-note { text-align: left; max-width: 100%; }
+      footer { padding: 3rem 1.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .counters { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">MARCHELLE</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about"    class="t" data-en="About"    data-es="Nosotros">About</a></li>
+        <li><a href="#products" class="t" data-en="Products" data-es="Productos">Products</a></li>
+        <li><a href="#founder"  class="t" data-en="Founder"  data-es="Fundadora">Founder</a></li>
+        <li><a href="#beyond"   class="t" data-en="Beyond"   data-es="Más Allá">Beyond</a></li>
+        <li><a href="#contact"  class="t" data-en="Contact"  data-es="Contacto">Contact</a></li>
+      </ul>
+      <div class="lang-pill">
+        <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="petal" style="width:500px;height:500px;background:var(--blush);top:-120px;right:-100px;"></div>
+    <div class="petal" style="width:300px;height:300px;background:var(--sand);bottom:80px;left:-80px;"></div>
+
+    <div class="hero-content">
+      <div class="logo-ring">
+        <img src="logo-circle.png" alt="Marchelle — Refugio Creativo" class="logo-img">
+      </div>
+      <div class="hero-tagline">
+        <p class="t"
+           data-en="Where the heart creates, the soul finds peace."
+           data-es="Donde el corazón crea, el alma encuentra paz.">Where the heart creates, the soul finds peace.</p>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="t" data-en="Discover" data-es="Descubrir">Discover</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="about" id="about">
+    <div class="section-wrap">
+      <div class="s-label t" data-en="Our Philosophy" data-es="Nuestra Filosofía">Our Philosophy</div>
+      <div class="s-title t" data-en="A Creative Refuge" data-es="Un Refugio Creativo">A creative refuge</div>
+      <div class="about-grid fade-up">
+        <div>
+          <p class="about-lead t"
+             data-en="&ldquo;Creativity made by hand is the path to channeling emotions, cultivating a positive mindset, and finding joy in imperfect expression.&rdquo;"
+             data-es="&ldquo;La creatividad hecha a mano es el camino para canalizar emociones, cultivar una mentalidad positiva y encontrar alegría en la expresión imperfecta.&rdquo;">&ldquo;Creativity made by hand is the path to channeling emotions, cultivating a positive mindset, and finding joy in imperfect expression.&rdquo;</p>
+          <p class="about-body t"
+             data-en="Marchelle was born in Colombia as a space where making things slowly is a radical act. Our artisanal candles and decorative pieces are not just objects. They are reminders of serenity, optimism, and the quiet energy that lives in details made with the heart."
+             data-es="Marchelle nació en Colombia como un espacio donde hacer las cosas con calma es un acto radical. Nuestras velas artesanales y piezas decorativas no son solo objetos. Son recordatorios de serenidad, optimismo y la energía silenciosa que vive en los detalles hechos con el corazón.">Marchelle was born in Colombia as a space where making things slowly is a radical act. Our artisanal candles and decorative pieces are not just objects. They are reminders of serenity, optimism, and the quiet energy that lives in details made with the heart.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar fade-up delay-1">
+            <h3 class="t" data-en="Creative Expression" data-es="Expresión Creativa">Creative Expression</h3>
+            <p class="t" data-en="Every piece is an act of intentional creation — imperfect, honest, and alive with meaning." data-es="Cada pieza es un acto de creación intencional — imperfecta, honesta y llena de significado.">Every piece is an act of intentional creation — imperfect, honest, and alive with meaning.</p>
+          </div>
+          <div class="pillar fade-up delay-2">
+            <h3 class="t" data-en="Emotional Wellness" data-es="Bienestar Emocional">Emotional Wellness</h3>
+            <p class="t" data-en="We believe making things by hand is a form of therapy. Our products invite you to slow down and reconnect with what matters." data-es="Creemos que hacer cosas con las manos es una forma de terapia. Nuestros productos te invitan a desacelerar y reconectarte con lo que importa.">We believe making things by hand is a form of therapy. Our products invite you to slow down and reconnect with what matters.</p>
+          </div>
+          <div class="pillar fade-up delay-3">
+            <h3 class="t" data-en="Colombian Soul" data-es="Alma Colombiana">Colombian Soul</h3>
+            <p class="t" data-en="Born from Colombia's warmth and resilience — each creation carries the color and spirit of our land." data-es="Nacida de la calidez y resiliencia de Colombia — cada creación lleva el color y el espíritu de nuestra tierra.">Born from Colombia's warmth and resilience — each creation carries the color and spirit of our land.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ── -->
+  <section class="products" id="products">
+    <div class="section-wrap">
+      <div class="products-header">
+        <div>
+          <div class="s-label t" data-en="Handcrafted" data-es="Hecho a Mano">Handcrafted</div>
+          <div class="s-title t" data-en="Artisanal Candles" data-es="Velas Artesanales">Artisanal candles</div>
+        </div>
+        <p class="products-note t"
+           data-en="Each candle is poured with intention, scented with memory, and shaped by hand."
+           data-es="Cada vela se vierte con intención, se perfuma con memoria y se forma a mano.">Each candle is poured with intention, scented with memory, and shaped by hand.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Card 1: Serenidad -->
+        <div class="p-card fade-up">
+          <div class="p-img" style="background:linear-gradient(160deg,#F3E4DE 0%,#EDD8CC 100%)">
+            <svg width="85" height="175" viewBox="0 0 85 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="42" cy="30" rx="14" ry="18" fill="rgba(232,146,106,0.25)"/>
+              <path d="M42 14 C36 22 33 30 36 38 C38 43 46 43 48 38 C51 30 48 22 42 14Z" fill="#E8926A" style="transform-origin:42px 38px;animation:flicker 2.1s ease-in-out infinite"/>
+              <path d="M42 20 C39 26 38 32 40 37 C41 40 44 40 45 37 C47 32 46 26 42 20Z" fill="#F5C842" style="transform-origin:42px 37px;animation:flicker 1.8s ease-in-out infinite"/>
+              <line x1="42" y1="42" x2="42" y2="50" stroke="#2B0A17" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="22" y="50" width="40" height="108" rx="5" fill="#F3C5BE"/>
+              <rect x="22" y="50" width="8" height="108" rx="5" fill="rgba(43,10,23,0.06)"/>
+              <rect x="34" y="52" width="5" height="100" rx="2" fill="rgba(255,255,255,0.3)"/>
+              <rect x="22" y="110" width="40" height="28" fill="rgba(43,10,23,0.07)"/>
+              <text x="42" y="127" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="6.5" fill="#2B0A17" letter-spacing="1.5">SERENIDAD</text>
+              <rect x="16" y="156" width="53" height="9" rx="3" fill="rgba(43,10,23,0.1)"/>
+              <path d="M47 50 Q49 62 47 68" stroke="#F3C5BE" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="p-info">
+            <div class="p-name t" data-en="Serenity" data-es="Serenidad">Serenity</div>
+            <div class="p-desc t" data-en="Lavender &amp; eucalyptus · Soy wax · 40h" data-es="Lavanda y eucalipto · Cera de soya · 40h">Lavender &amp; eucalyptus · Soy wax · 40h</div>
+            <div class="p-price">$45.000 COP / 12 USD</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Optimismo -->
+        <div class="p-card fade-up delay-1">
+          <div class="p-img" style="background:linear-gradient(160deg,#EDE0C8 0%,#E2C9A8 100%)">
+            <svg width="100" height="175" viewBox="0 0 100 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="50" cy="25" rx="16" ry="20" fill="rgba(232,146,106,0.2)"/>
+              <path d="M50 8 C43 18 40 28 43 38 C45 44 55 44 57 38 C60 28 57 18 50 8Z" fill="#E8926A" style="transform-origin:50px 38px;animation:flicker 2.3s ease-in-out infinite"/>
+              <path d="M50 15 C46 23 45 31 47 37 C48 41 52 41 53 37 C55 31 54 23 50 15Z" fill="#F5C842" style="transform-origin:50px 37px;animation:flicker 2s ease-in-out infinite"/>
+              <line x1="50" y1="46" x2="50" y2="54" stroke="#2B0A17" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="18" y="54" width="64" height="104" rx="5" fill="#EDD8CC"/>
+              <rect x="18" y="54" width="12" height="104" rx="5" fill="rgba(43,10,23,0.05)"/>
+              <rect x="34" y="56" width="6" height="96" rx="3" fill="rgba(255,255,255,0.28)"/>
+              <rect x="18" y="115" width="64" height="26" fill="rgba(43,10,23,0.06)"/>
+              <text x="50" y="131" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="6.5" fill="#2B0A17" letter-spacing="1.2">OPTIMISMO</text>
+              <rect x="10" y="156" width="80" height="9" rx="3" fill="rgba(43,10,23,0.1)"/>
+              <path d="M22 54 Q20 68 23 75" stroke="#EDD8CC" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+            </svg>
+          </div>
+          <div class="p-info">
+            <div class="p-name t" data-en="Optimism" data-es="Optimismo">Optimism</div>
+            <div class="p-desc t" data-en="Citrus &amp; rosemary · Soy wax · 55h" data-es="Cítricos y romero · Cera de soya · 55h">Citrus &amp; rosemary · Soy wax · 55h</div>
+            <div class="p-price">$55.000 COP / 16 USD</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Alegría -->
+        <div class="p-card fade-up delay-2">
+          <div class="p-img" style="background:linear-gradient(160deg,#EDD4D8 0%,#D9A4AC 100%)">
+            <svg width="72" height="175" viewBox="0 0 72 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="36" cy="28" rx="10" ry="14" fill="rgba(232,146,106,0.22)"/>
+              <path d="M36 15 C31 22 29 30 31 37 C33 42 39 42 41 37 C43 30 41 22 36 15Z" fill="#E8926A" style="transform-origin:36px 37px;animation:flicker 1.9s ease-in-out infinite"/>
+              <path d="M36 20 C33 26 32 32 34 36 C35 39 37 39 38 36 C40 32 39 26 36 20Z" fill="#F5C842" style="transform-origin:36px 36px;animation:flicker 2.2s ease-in-out infinite"/>
+              <line x1="36" y1="44" x2="36" y2="51" stroke="#2B0A17" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="20" y="51" width="32" height="112" rx="5" fill="#F0D0D4"/>
+              <rect x="20" y="51" width="7" height="112" rx="5" fill="rgba(43,10,23,0.05)"/>
+              <rect x="28" y="53" width="4" height="104" rx="2" fill="rgba(255,255,255,0.3)"/>
+              <rect x="20" y="118" width="32" height="24" fill="rgba(43,10,23,0.07)"/>
+              <text x="36" y="133" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="6" fill="#2B0A17" letter-spacing="1">ALEGRÍA</text>
+              <rect x="14" y="161" width="44" height="8" rx="3" fill="rgba(43,10,23,0.1)"/>
+            </svg>
+          </div>
+          <div class="p-info">
+            <div class="p-name t" data-en="Joy" data-es="Alegría">Joy</div>
+            <div class="p-desc t" data-en="Rose &amp; jasmine · Soy wax · 35h" data-es="Rosa y jazmín · Cera de soya · 35h">Rose &amp; jasmine · Soy wax · 35h</div>
+            <div class="p-price">$38.000 COP / 10 USD</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Colección -->
+        <div class="p-card fade-up delay-3">
+          <div class="p-img" style="background:linear-gradient(160deg,#D8DDE8 0%,#C0C8D8 100%)">
+            <svg width="110" height="175" viewBox="0 0 110 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="28" cy="52" rx="8" ry="10" fill="rgba(232,146,106,0.2)"/>
+              <path d="M28 43 C24 48 23 53 25 57 C26 60 30 60 31 57 C33 53 32 48 28 43Z" fill="#E8926A" style="transform-origin:28px 57px;animation:flicker 2.4s ease-in-out infinite"/>
+              <path d="M28 46 C26 50 25 54 27 57 C27.5 58.5 28.5 58.5 29 57 C30 54 30 50 28 46Z" fill="#F5C842" style="transform-origin:28px 57px;animation:flicker 2s ease-in-out infinite"/>
+              <line x1="28" y1="62" x2="28" y2="67" stroke="#2B0A17" stroke-width="1.2" stroke-linecap="round"/>
+              <rect x="18" y="67" width="20" height="90" rx="4" fill="#F3C5BE"/>
+              <rect x="18" y="67" width="5" height="90" rx="4" fill="rgba(43,10,23,0.06)"/>
+              <rect x="24" y="69" width="3" height="82" rx="2" fill="rgba(255,255,255,0.3)"/>
+              <rect x="12" y="155" width="32" height="7" rx="2" fill="rgba(43,10,23,0.1)"/>
+              <ellipse cx="82" cy="48" rx="7" ry="9" fill="rgba(232,146,106,0.18)"/>
+              <path d="M82 40 C78 45 77 50 79 54 C80 57 84 57 85 54 C87 50 86 45 82 40Z" fill="#E8926A" style="transform-origin:82px 54px;animation:flicker 1.9s 0.3s ease-in-out infinite"/>
+              <path d="M82 43 C80 47 79 51 81 54 C81.5 55.5 82.5 55.5 83 54 C84 51 84 47 82 43Z" fill="#F5C842" style="transform-origin:82px 54px;animation:flicker 2.2s 0.3s ease-in-out infinite"/>
+              <line x1="82" y1="58" x2="82" y2="63" stroke="#2B0A17" stroke-width="1.2" stroke-linecap="round"/>
+              <rect x="72" y="63" width="20" height="94" rx="4" fill="#EDD8CC"/>
+              <rect x="72" y="63" width="5" height="94" rx="4" fill="rgba(43,10,23,0.05)"/>
+              <rect x="78" y="65" width="3" height="86" rx="2" fill="rgba(255,255,255,0.28)"/>
+              <rect x="66" y="155" width="32" height="7" rx="2" fill="rgba(43,10,23,0.1)"/>
+              <ellipse cx="55" cy="40" rx="10" ry="14" fill="rgba(232,146,106,0.25)"/>
+              <path d="M55 26 C49 34 47 42 50 50 C52 55 58 55 60 50 C63 42 61 34 55 26Z" fill="#E8926A" style="transform-origin:55px 50px;animation:flicker 2.1s 0.15s ease-in-out infinite"/>
+              <path d="M55 32 C52 38 51 44 53 49 C54 52 56 52 57 49 C59 44 58 38 55 32Z" fill="#F5C842" style="transform-origin:55px 49px;animation:flicker 1.85s 0.15s ease-in-out infinite"/>
+              <line x1="55" y1="57" x2="55" y2="64" stroke="#2B0A17" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="43" y="64" width="24" height="93" rx="4" fill="#F0D0D4"/>
+              <rect x="43" y="64" width="6" height="93" rx="4" fill="rgba(43,10,23,0.05)"/>
+              <rect x="50" y="66" width="4" height="85" rx="2" fill="rgba(255,255,255,0.3)"/>
+              <rect x="38" y="155" width="34" height="7" rx="2" fill="rgba(43,10,23,0.1)"/>
+              <rect x="8" y="160" width="94" height="9" rx="3" fill="rgba(43,10,23,0.12)"/>
+            </svg>
+          </div>
+          <div class="p-info">
+            <div class="p-name t" data-en="Gift Set" data-es="Set Regalo">Gift Set</div>
+            <div class="p-desc t" data-en="Trio collection · Mixed scents · Gift box" data-es="Colección trío · Aromas mixtos · Caja de regalo">Trio collection · Mixed scents · Gift box</div>
+            <div class="p-price">$120.000 COP / 30 USD</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="products-cta">
+        <a href="#contact" class="btn-outline t"
+           data-en="Request a Custom Order"
+           data-es="Solicitar Pedido Personalizado">Request a Custom Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOUNDER ── -->
+  <section class="founder" id="founder">
+    <div class="section-wrap">
+      <div class="s-label t" data-en="Meet the Maker" data-es="Conoce a la Creadora">Meet the Maker</div>
+      <div class="s-title t" data-en="Marcela Medina" data-es="Marcela Medina">Marcela Medina</div>
+      <div class="founder-grid fade-up" style="margin-top:3.5rem">
+        <div class="f-photo-wrap">
+          <div class="f-photo" style="background:none;position:relative;">
+            <image-slot id="founder-photo" shape="rect" radius="2" placeholder="Add a photo of Marcela" style="width:100%;height:100%;display:block;"></image-slot>
+            <div class="f-photo-label">Marcela Medina Aponte</div>
+          </div>
+        </div>
+        <div>
+          <p class="f-quote t"
+             data-en="&ldquo;Creating with my hands changed the way I see the world. Each candle is a small act of courage.&rdquo;"
+             data-es="&ldquo;Crear con mis manos cambió la forma en que veo el mundo. Cada vela es un pequeño acto de valentía.&rdquo;">&ldquo;Creating with my hands changed the way I see the world. Each candle is a small act of courage.&rdquo;</p>
+          <p class="f-body t"
+             data-en="Marcela Medina Aponte is a communications strategist, international cooperation specialist, and creative entrepreneur from Colombia. With a career spanning human rights advocacy, digital strategy, and development projects across Latin America and Africa, she built Marchelle as a personal refuge — and discovered that others needed one too. Her background in social communication became the foundation for a brand that speaks not just to the eyes, but to the heart."
+             data-es="Marcela Medina Aponte es estratega de comunicaciones, especialista en cooperación internacional y emprendedora creativa de Colombia. Con una trayectoria que abarca la defensa de derechos humanos, estrategia digital y proyectos de desarrollo en América Latina y África, construyó Marchelle como un refugio personal — y descubrió que otros también lo necesitaban. Su formación en comunicación social se convirtió en la base de una marca que habla no solo a los ojos, sino al corazón.">Marcela Medina Aponte is a communications strategist, international cooperation specialist, and creative entrepreneur from Colombia. With a career spanning human rights advocacy, digital strategy, and development projects across Latin America and Africa, she built Marchelle as a personal refuge — and discovered that others needed one too. Her background in social communication became the foundation for a brand that speaks not just to the eyes, but to the heart.</p>
+          <div class="f-credentials">
+            <div class="f-cred">
+              <div class="f-dot"></div>
+              <div class="f-cred-text"><strong>Kenya Relief</strong> — <span class="t" data-en="Digital Communications &amp; Web Consultant · Remote" data-es="Consultora en Comunicación Digital y Desarrollo Web · Remoto">Digital Communications &amp; Web Consultant · Remote</span></div>
+            </div>
+            <div class="f-cred">
+              <div class="f-dot"></div>
+              <div class="f-cred-text"><strong>Heartland Alliance International</strong> — <span class="t" data-en="Communications Strategy &amp; Web · Chicago" data-es="Estrategia de comunicaciones y web · Chicago">Communications Strategy &amp; Web · Chicago</span></div>
+            </div>
+            <div class="f-cred">
+              <div class="f-dot"></div>
+              <div class="f-cred-text"><strong>Alinea International · Proyecto Comunica</strong> — <span class="t" data-en="Communications Coordinator · Bogotá, Colombia" data-es="Coordinadora de comunicaciones · Bogotá, Colombia">Communications Coordinator · Bogotá, Colombia</span></div>
+            </div>
+            <div class="f-cred">
+              <div class="f-dot"></div>
+              <div class="f-cred-text"><strong>Universidad Central de Colombia</strong> — <span class="t" data-en="Social Communication &amp; Journalism" data-es="Comunicadora Social y Periodista">Social Communication &amp; Journalism</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BEYOND ── -->
+  <section class="beyond" id="beyond">
+
+    <svg class="mountains-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80"  cy="18" r="1.2" fill="#fad1ce" style="animation:twinkle 3.8s infinite"/>
+      <circle cx="210" cy="8"  r="0.9" fill="#fad1ce" style="animation:twinkle 5s 1.2s infinite"/>
+      <circle cx="380" cy="22" r="1.4" fill="#fad1ce" style="animation:twinkle 4.2s 0.4s infinite"/>
+      <circle cx="550" cy="10" r="1"   fill="#fad1ce" style="animation:twinkle 3.1s 2s infinite"/>
+      <circle cx="720" cy="5"  r="1.3" fill="#fad1ce" style="animation:twinkle 4.6s 0.8s infinite"/>
+      <circle cx="900" cy="15" r="0.8" fill="#fad1ce" style="animation:twinkle 3.4s 1.6s infinite"/>
+      <circle cx="1080" cy="9" r="1.2" fill="#fad1ce" style="animation:twinkle 5.2s 0.2s infinite"/>
+      <circle cx="1260" cy="20" r="1" fill="#fad1ce" style="animation:twinkle 3.9s 1s infinite"/>
+      <circle cx="1400" cy="12" r="1.3" fill="#fad1ce" style="animation:twinkle 4.4s 1.8s infinite"/>
+      <path class="ml3"
+        d="M-40,320 L-40,210 L60,155 L130,190 L210,120 L300,165 L390,95
+           L480,140 L570,70 L660,115 L740,55 L820,100 L900,40 L980,80
+           L1060,115 L1140,60 L1220,100 L1310,50 L1400,85 L1480,115 L1480,320 Z"
+        fill="rgba(43,10,23,0.55)"/>
+      <path class="ml2"
+        d="M-40,320 L-40,235 L80,180 L170,215 L280,148 L370,188 L480,118
+           L580,160 L680,105 L780,150 L880,95 L980,140 L1060,100 L1150,148
+           L1250,110 L1360,155 L1480,125 L1480,320 Z"
+        fill="rgba(58,15,28,0.7)"/>
+      <path class="ml1"
+        d="M-40,320 L-40,265 L90,210 L200,245 L320,178 L440,220 L560,162
+           L670,205 L780,150 L900,198 L1010,165 L1120,205 L1230,175 L1360,215
+           L1480,188 L1480,320 Z"
+        fill="rgba(43,10,23,0.88)"/>
+      <defs>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(43,10,23,0)"/>
+          <stop offset="100%" stop-color="rgba(43,10,23,0.7)"/>
+        </linearGradient>
+      </defs>
+      <rect x="-40" y="240" width="1530" height="80" fill="url(#mist)"/>
+    </svg>
+
+    <div class="beyond-inner">
+      <div class="s-label t" data-en="Impact" data-es="Impacto">Impact</div>
+      <div class="s-title t" data-en="Beyond the Flame" data-es="Más Allá de la Llama">Beyond the Flame</div>
+      <p class="beyond-intro t"
+         data-en="Numbers are just the beginning. Behind each one lives a moment of calm, a gift given with love, a home made a little warmer."
+         data-es="Los números son solo el comienzo. Detrás de cada uno vive un momento de calma, un regalo dado con amor, un hogar un poco más cálido.">Numbers are just the beginning. Behind each one lives a moment of calm, a gift given with love, a home made a little warmer.</p>
+
+      <div class="counters" id="counters">
+        <div class="counter-item">
+          <div class="c-num" id="cnt-0">0<span class="c-suf">+</span></div>
+          <div class="c-label t" data-en="Candles Crafted" data-es="Velas Elaboradas">Candles Crafted</div>
+        </div>
+        <div class="counter-item">
+          <div class="c-num" id="cnt-1">0<span class="c-suf">+</span></div>
+          <div class="c-label t" data-en="Happy Clients" data-es="Clientes Felices">Happy Clients</div>
+        </div>
+        <div class="counter-item">
+          <div class="c-num" id="cnt-2">0</div>
+          <div class="c-label t" data-en="Countries Reached" data-es="Países Alcanzados">Countries Reached</div>
+        </div>
+        <div class="counter-item">
+          <div class="c-num" id="cnt-3">0<span class="c-suf">K</span></div>
+          <div class="c-label t" data-en="Hours of Warmth" data-es="Horas de Calidez">Hours of Warmth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="contact" id="contact">
+    <div class="section-wrap">
+      <div class="s-label t" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</div>
+      <div class="s-title t" data-en="Say Hello" data-es="Cuéntanos">Say hello</div>
+      <p style="font-size:0.92rem;color:var(--muted);max-width:460px;line-height:1.7;margin-top:0.8rem" class="t"
+         data-en="Custom orders, wholesale inquiries, or just a kind word — we would love to hear from you."
+         data-es="Pedidos personalizados, consultas al por mayor o simplemente un saludo — nos encantaría saber de ti.">Custom orders, wholesale inquiries, or just a kind word — we would love to hear from you.</p>
+
+      <div class="contact-grid fade-up">
+        <!-- WhatsApp -->
+        <a class="c-card" href="https://wa.me/573168808056" target="_blank" rel="noopener">
+          <div class="c-icon" style="background:#25D366">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.089.534 4.078 1.562 5.834L.057 23.486a.5.5 0 0 0 .615.618l5.74-1.503A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.874 0-3.68-.488-5.27-1.41l-.38-.218-3.94 1.031 1.054-3.831-.24-.393A10 10 0 1 1 12 22z"/>
+            </svg>
+          </div>
+          <h3 class="t" data-en="WhatsApp" data-es="WhatsApp">WhatsApp</h3>
+          <p class="t" data-en="Quick responses, custom quotes, and order tracking. The fastest way to reach us." data-es="Respuestas rápidas, cotizaciones personalizadas y seguimiento de pedidos. La forma más rápida de contactarnos.">Quick responses, custom quotes, and order tracking. The fastest way to reach us.</p>
+          <span class="c-link t" data-en="+57 316 880 8056 →" data-es="+57 316 880 8056 →">+57 316 880 8056 →</span>
+        </a>
+        <!-- Email -->
+        <a class="c-card" href="mailto:hola@marchelle.co">
+          <div class="c-icon" style="background:var(--blush)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="#2B0A17" stroke-width="1.6"/>
+              <path d="M2 8l10 6 10-6" stroke="#2B0A17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="t" data-en="Email" data-es="Correo">Email</h3>
+          <p class="t" data-en="For detailed inquiries, collaborations, or wholesale. We reply within 24 hours." data-es="Para consultas detalladas, colaboraciones o ventas mayoristas. Respondemos en 24 horas.">For detailed inquiries, collaborations, or wholesale. We reply within 24 hours.</p>
+          <span class="c-link">hola@marchelle.co →</span>
+        </a>
+        <!-- Instagram -->
+        <a class="c-card" href="https://www.instagram.com/marchellerefugiocreativo" target="_blank" rel="noopener">
+          <div class="c-icon" style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="1.8" fill="none"/>
+              <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+            </svg>
+          </div>
+          <h3 class="t" data-en="Instagram" data-es="Instagram">Instagram</h3>
+          <p class="t" data-en="Follow our creative process, new collections, and daily inspiration." data-es="Sigue nuestro proceso creativo, nuevas colecciones e inspiración diaria.">Follow our creative process, new collections, and daily inspiration.</p>
+          <span class="c-link">@marchellerefugiocreativo →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="ft-logo">MARCHELLE</div>
+    <div class="ft-sub">REFUGIO CREATIVO</div>
+    <ul class="ft-links">
+      <li><a href="#about"    class="t" data-en="About"    data-es="Nosotros">About</a></li>
+      <li><a href="#products" class="t" data-en="Products" data-es="Productos">Products</a></li>
+      <li><a href="#founder"  class="t" data-en="Founder"  data-es="Fundadora">Founder</a></li>
+      <li><a href="#contact"  class="t" data-en="Contact"  data-es="Contacto">Contact</a></li>
+    </ul>
+    <p class="ft-copy t"
+       data-en="Made with heart · Colombia · 2026"
+       data-es="Hecho con corazón · Colombia · 2026">Made with heart · Colombia · 2026</p>
+  </footer>
+
+  <script src="image-slot.js"></script>
+  <script>
+    /* ── Language Toggle ── */
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.t').forEach(function(el) {
+        var txt = el.getAttribute('data-' + lang);
+        if (txt) el.innerHTML = txt;
+      });
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+    }
+
+    setLang('en');
+
+    /* ── Bubble spawner ── */
+    (function() {
+      var hero = document.querySelector('.hero');
+      function spawnBubble() {
+        var b = document.createElement('div');
+        b.className = 'hero-bubble';
+        var size = 5 + Math.random() * 22;
+        var dur  = 9 + Math.random() * 13;
+        b.style.width  = size + 'px';
+        b.style.height = size + 'px';
+        b.style.left   = (6 + Math.random() * 88) + '%';
+        b.style.bottom = (Math.random() * 18) + '%';
+        b.style.animation = 'bubbleFloat ' + dur + 's ease-in-out forwards';
+        b.style.animationDelay = '0s';
+        hero.appendChild(b);
+        setTimeout(function() { if (b.parentNode) b.parentNode.removeChild(b); }, dur * 1000 + 500);
+      }
+      for (var i = 0; i < 7; i++) {
+        setTimeout(spawnBubble, i * 700 + Math.random() * 400);
+      }
+      setInterval(spawnBubble, 2400);
+    })();
+
+    /* ── Sticky Nav ── */
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── Scroll Fade-in ── */
+    var fadeObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) e.target.classList.add('in');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(function(el) {
+      fadeObserver.observe(el);
+    });
+
+    /* ── Counter Animation ── */
+    var countersData = [
+      { target: 250,  suffix: '+',  id: 'cnt-0' },
+      { target: 120,  suffix: '+',  id: 'cnt-1' },
+      { target: 5,    suffix: '',   id: 'cnt-2' },
+      { target: 8,    suffix: 'K',  id: 'cnt-3' }
+    ];
+
+    var countersStarted = false;
+
+    function animateCount(id, target, suffix, delay) {
+      setTimeout(function() {
+        var el = document.getElementById(id);
+        var start = null;
+        var duration = 2200;
+        function step(ts) {
+          if (!start) start = ts;
+          var prog = Math.min((ts - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - prog, 3);
+          var val = Math.floor(eased * target);
+          el.innerHTML = val + '<span class="c-suf">' + suffix + '</span>';
+          if (prog < 1) requestAnimationFrame(step);
+          else {
+            setInterval(function() {
+              if (Math.random() < 0.3) {
+                target += 1;
+                el.innerHTML = target + '<span class="c-suf">' + suffix + '</span>';
+              }
+            }, 4000 + Math.random() * 3000);
+          }
+        }
+        requestAnimationFrame(step);
+      }, delay);
+    }
+
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          countersData.forEach(function(d, i) {
+            animateCount(d.id, d.target, d.suffix, i * 220);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+
+    var countersEl = document.getElementById('counters');
+    if (countersEl) counterObserver.observe(countersEl);
+  </script>
+
+</body>
+</html>
